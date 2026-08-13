@@ -1,0 +1,28 @@
+---
+name: osoahia-inventory-management
+description: Inspect and safely update OsoAhia products or stock through role-aware MCP tools. Use to add or edit a product, reconcile an explicit physical stock count, investigate low stock, or prepare a product record from confirmed details. Writes require owner or manager access and explicit intent; this skill is not for estimating stock from photos, archiving products, deleting products, or uploading and generating images.
+---
+
+# OsoAhia Inventory Management
+
+Use a read-plan-confirm-write-verify sequence. Product catalog changes and stock movements are separate accounting operations.
+
+## Workflow
+
+1. Call `osoahia_whoami`, `osoahia_list_modules`, and `osoahia_setup_readiness`. A write requires `inventory:write`, an owner or manager role, the Inventory module, and permitted location access.
+2. Read the relevant product and stock level. Resolve exact product, variant, and location IDs from OsoAhia.
+3. Present a human-readable before/after summary. Obtain confirmation unless the user already gave an unambiguous instruction with the exact record and target value.
+4. For product fields, use `osoahia_upsert_product` with a stable UUID and `stock_qty: 0`.
+5. For physical stock, use `osoahia_set_stock_quantity` with an absolute non-negative target, location, reason, and useful notes.
+6. Re-read the product or stock level and report the durable result. Reuse the same product UUID on retry.
+
+## Safety
+
+- Never estimate stock from a photo, sales history, or partial records.
+- Never use product upsert to change stock.
+- Prices are integer minor currency units; show the human-readable equivalent during confirmation.
+- Do not invent SKU, prices, category, unit, location, tax treatment, or image URL.
+- Do not archive, delete, generate images, refine images, or upload images; those tools do not exist.
+- If readiness blocks valuation posting, report the missing setup rather than bypassing it.
+
+Read the exact [write contracts](../../references/write-contracts.md) before preparing any mutation.

@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Invoice Review"
+  short_description: "Inspect AP and AR invoices safely"
+  default_prompt: "Use $osoahia-invoice-review to inspect these invoices, lines, and recorded payments."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia role-aware invoice server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true

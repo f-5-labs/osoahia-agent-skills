@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Expense Management"
+  short_description: "Review and safely record business expenses"
+  default_prompt: "Use $osoahia-expense-management to check and record these expenses safely."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia audited expense server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true

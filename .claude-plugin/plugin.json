@@ -1,0 +1,12 @@
+{
+  "name": "osoahia",
+  "version": "0.1.0",
+  "description": "Governed, role-aware OsoAhia business operations through authenticated MCP.",
+  "author": { "name": "OsoAhia", "url": "https://osoahia.app" },
+  "homepage": "https://osoahia.app/ai-connections",
+  "repository": "https://github.com/f-5-labs/osoahia-agent-skills",
+  "keywords": ["osoahia", "inventory", "expenses", "business-operations", "mcp"],
+  "mcpServers": {
+    "osoahia": { "type": "http", "url": "https://api.osoahia.app/mcp" }
+  }
+}

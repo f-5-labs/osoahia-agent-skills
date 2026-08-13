@@ -1,0 +1,12 @@
+{
+  "name": "osoahia",
+  "interface": { "displayName": "OsoAhia" },
+  "plugins": [
+    {
+      "name": "osoahia",
+      "source": { "source": "local", "path": "." },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
