@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Business Operations"
+  short_description: "Review operations without changing records"
+  default_prompt: "Use $osoahia-business-operations to review my business and flag the next priorities."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia role-aware business operations server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true

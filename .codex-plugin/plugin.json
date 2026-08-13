@@ -1,0 +1,28 @@
+{
+  "name": "osoahia",
+  "version": "0.1.0",
+  "description": "Governed AI workflows for OsoAhia inventory, expenses, customers, purchasing, invoicing, reporting, and business operations.",
+  "author": {
+    "name": "OsoAhia",
+    "url": "https://osoahia.app"
+  },
+  "homepage": "https://osoahia.app/ai-connections",
+  "repository": "https://github.com/f-5-labs/osoahia-agent-skills",
+  "keywords": ["osoahia", "business-operations", "inventory", "expenses", "mcp"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "OsoAhia",
+    "shortDescription": "Governed AI workflows for your business",
+    "longDescription": "Connect Codex to OsoAhia through OAuth and use focused, role-aware workflows for business review, customers, purchasing, invoices, reports, inventory, and expenses. The server rechecks the signed-in user's current organisation membership, role, modules, scopes, and location access on every request.",
+    "developerName": "OsoAhia",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Interactive"],
+    "websiteURL": "https://osoahia.app",
+    "defaultPrompt": [
+      "Review my OsoAhia business and flag priorities",
+      "Reconcile these physical stock counts safely",
+      "Check and record these business expenses"
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

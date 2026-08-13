@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Financial Reporting"
+  short_description: "Run authoritative business reports"
+  default_prompt: "Use $osoahia-financial-reporting to run the right report and explain the result."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia authoritative reporting server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true

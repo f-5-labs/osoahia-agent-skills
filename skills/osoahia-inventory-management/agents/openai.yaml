@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Inventory Management"
+  short_description: "Review products and reconcile stock safely"
+  default_prompt: "Use $osoahia-inventory-management to review these products and propose safe inventory updates."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia audited inventory server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true
