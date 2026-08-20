@@ -1,6 +1,6 @@
 {
   "name": "osoahia",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Governed AI workflows for OsoAhia inventory, expenses, customers, purchasing, invoicing, reporting, and business operations.",
   "author": {
     "name": "OsoAhia",
@@ -8,7 +8,7 @@
   },
   "homepage": "https://osoahia.app/ai-connections",
   "repository": "https://github.com/f-5-labs/osoahia-agent-skills",
-  "keywords": ["osoahia", "business-operations", "inventory", "expenses", "mcp"],
+  "keywords": ["osoahia", "business-operations", "inventory", "expenses", "customers", "purchasing", "mcp"],
   "skills": "./skills/",
   "interface": {
     "displayName": "OsoAhia",
@@ -21,7 +21,9 @@
     "defaultPrompt": [
       "Review my OsoAhia business and flag priorities",
       "Reconcile these physical stock counts safely",
-      "Check and record these business expenses"
+      "Check and record these business expenses",
+      "Add these customers after checking for duplicates",
+      "Prepare a supplier purchase order for approval"
     ]
   },
   "mcpServers": "./.mcp.json"

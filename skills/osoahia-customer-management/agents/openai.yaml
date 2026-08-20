@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Customer Management"
+  short_description: "Find and safely maintain customer records"
+  default_prompt: "Use $osoahia-customer-management to check for duplicates and safely prepare these customer updates."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia role-aware customer server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true

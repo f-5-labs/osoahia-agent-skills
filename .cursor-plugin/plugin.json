@@ -2,12 +2,12 @@
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "osoahia",
   "displayName": "OsoAhia",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Governed, role-aware OsoAhia business operations through authenticated MCP.",
   "author": { "name": "OsoAhia" },
   "publisher": "FPoint5Labs",
   "homepage": "https://osoahia.app/ai-connections",
   "repository": "https://github.com/f-5-labs/osoahia-agent-skills",
   "category": "productivity",
-  "keywords": ["osoahia", "inventory", "expenses", "business-operations", "mcp"]
+  "keywords": ["osoahia", "inventory", "expenses", "customers", "purchasing", "business-operations", "mcp"]
 }

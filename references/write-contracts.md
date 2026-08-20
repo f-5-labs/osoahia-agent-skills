@@ -1,6 +1,6 @@
 # Write contracts
 
-All three write tools require an explicit user intent, the matching write scope, current server-side role authorization, an enabled module, and permitted location access. The live tool schema is authoritative.
+All eleven write tools require explicit user intent, the matching write scope, current server-side role authorization, an enabled module, and permitted location access where applicable. The live tool schema is authoritative. Tool discovery is filtered, so a role or OAuth grant may not receive every contract listed here.
 
 ## Product upsert
 
@@ -40,3 +40,62 @@ Tool: `osoahia_upsert_expense`
 - A receipt URL must already be hosted at a trusted location; this release does not upload receipts.
 
 Reuse the same UUID when retrying the same expense. Re-read expenses after success.
+
+## Customer upsert
+
+Tool: `osoahia_upsert_customer`
+
+- Required: stable customer `id`, non-empty `name`, and non-empty `phone`.
+- Optional contact and identity fields include email, address, business name, country code, legal form, customer type, and notes.
+- Tax and geography fields must come from verified evidence: tax number, state, local government area, state/LGA codes, street, postal zone, and region code.
+- `credit_limit` is an integer minor-currency amount and must never be inferred.
+- `runner_user_id` must identify an existing OsoAhia relationship, never a guessed ID.
+
+Search for duplicates first. Reuse the existing UUID for updates or one newly generated stable UUID for a create. Preserve fields the user did not ask to clear, then re-read the customer.
+
+## Supplier upsert
+
+Tool: `osoahia_upsert_supplier`
+
+- Required: stable supplier `id` and non-empty `name`.
+- Contact name, phone, email, address, notes, active state, legal form, default service category, TIN, withholding-tax exemption date, and certificate URL must come from supplied or verified evidence.
+- OsoAhia normalizes and enforces tenant-local TIN uniqueness.
+
+Search first by normalized TIN, phone, email, and name. The operation is a whole-record upsert: preserve existing fields that should not be cleared, reset, or reactivated. Use the existing ID for updates or one stable generated UUID for a create, then re-read the supplier list.
+
+## Supplier-contact upsert
+
+Tool: `osoahia_upsert_supplier_contact`
+
+- Required: stable contact `id`, existing `supplier_id`, and non-empty `name`.
+- Optional fields are role, phone, email, and `is_primary`.
+- Setting a contact primary clears the primary flag from other contacts for that supplier; disclose this effect before confirmation.
+
+The operation is a whole-record upsert. List contacts first, preserve fields that should not be cleared, and re-list after the write.
+
+## Purchase-order draft creation
+
+Tool: `osoahia_create_purchase_order_draft`
+
+- Required: stable draft `id`, stockable `channel_id`, PO number, and a line array. Supplier is optional.
+- Each line has a positive quantity, integer-minor-unit unit cost, and either verified product identity or a non-empty free-text product name.
+- A selected variant must identify its verified parent product.
+- OsoAhia checks tenant ownership, active supplier, stockable destination, product/variant availability at that destination, and functional currency.
+- OsoAhia derives line totals, subtotal, and total server-side; the MCP caller does not submit authoritative totals.
+- The tool always creates status `draft` and cannot receive stock or notify a supplier.
+
+Use one stable UUID. After an uncertain result, search and get the draft before retrying; a repeated UUID cannot create a duplicate order.
+
+## Purchase-order draft edit
+
+Tool: `osoahia_edit_purchase_order_draft`
+
+The payload requires the purchase-order `id` plus the complete replacement destination, supplier, PO number, notes, currency, and line array. The tool works only while status is `draft`. Because it replaces the full editable line set, re-read first and carry forward every line the user intends to retain.
+
+## Purchase-order lifecycle actions
+
+- `osoahia_submit_purchase_order_for_approval`: owner or manager; exact transition `draft` to `pending_approval`.
+- `osoahia_place_purchase_order`: owner or manager; exact transition `draft` to `ordered` without approval metadata.
+- `osoahia_approve_purchase_order`: owner only; exact transition `pending_approval` to `ordered` with server-derived approval identity and time.
+
+Each accepts one exact purchase-order UUID and is retry-safe after the intended transition has persisted. Re-read immediately before the action, summarize the commitment, get confirmation, run one action only, and re-read afterward. These actions do not receive inventory, send an order, create an AP invoice, or record payment.

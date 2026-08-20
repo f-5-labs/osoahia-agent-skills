@@ -46,8 +46,8 @@ The first protected tool call opens OsoAhia browser sign-in and consent. No API 
 | Skill | Best for | Access |
 | --- | --- | --- |
 | [`osoahia-business-operations`](./skills/osoahia-business-operations) | Cross-module setup and operating reviews | Read only |
-| [`osoahia-customer-insights`](./skills/osoahia-customer-insights) | Finding and reviewing customer records | Read only |
-| [`osoahia-purchasing-oversight`](./skills/osoahia-purchasing-oversight) | Supplier and purchase-order review | Read only |
+| [`osoahia-customer-management`](./skills/osoahia-customer-management) | Customer lookup, duplicate checks, and confirmed upserts | Explicit writes |
+| [`osoahia-purchasing-management`](./skills/osoahia-purchasing-management) | Suppliers, contacts, PO drafts, submission, placement, and owner approval | Explicit writes |
 | [`osoahia-invoice-review`](./skills/osoahia-invoice-review) | AP/AR invoice, line, and payment review | Read only |
 | [`osoahia-financial-reporting`](./skills/osoahia-financial-reporting) | Authoritative server-side report analysis | Read only |
 | [`osoahia-inventory-management`](./skills/osoahia-inventory-management) | Product updates and absolute stock reconciliation | Explicit writes |
@@ -55,15 +55,23 @@ The first protected tool call opens OsoAhia browser sign-in and consent. No API 
 
 ## Governance boundary
 
-The server exposes 19 tools. Sixteen are read-only. The only writes are:
+The server exposes up to 29 tools, selectively advertised by the signed-in user's current role and consented OAuth scopes. Eighteen are read-only. The governed writes are:
 
 - `osoahia_upsert_product`
 - `osoahia_set_stock_quantity`
 - `osoahia_upsert_expense`
+- `osoahia_upsert_customer`
+- `osoahia_upsert_supplier`
+- `osoahia_upsert_supplier_contact`
+- `osoahia_create_purchase_order_draft`
+- `osoahia_edit_purchase_order_draft`
+- `osoahia_submit_purchase_order_for_approval`
+- `osoahia_place_purchase_order`
+- `osoahia_approve_purchase_order`
 
 Every tool remains constrained by OAuth scope, the user's current tenant membership and role, enabled modules, and assigned-location policy. The plugin cannot switch tenants, elevate a role, bypass setup readiness, or call unexposed OsoAhia APIs.
 
-Delete, archive, void, banking, payment, payroll, tax filing, user administration, and platform administration mutations are not available. OCR, receipt upload, product-image generation, image refinement, and catalog image upload are roadmap workflows—not capabilities of this release. See [the governance reference](./references/governance.md) and [roadmap boundary](./ROADMAP.md).
+Delete, archive, void, purchase-order receiving, supplier notification, invoice creation or posting, banking, payment, payroll, tax filing, user administration, and platform administration mutations are not available. OCR, receipt upload, product-image generation, image refinement, and catalog image upload are roadmap workflows—not capabilities of this release. See [the governance reference](./references/governance.md) and [roadmap boundary](./ROADMAP.md).
 
 ## Validate
 
@@ -71,4 +79,4 @@ Delete, archive, void, banking, payment, payroll, tax filing, user administratio
 node scripts/validate.mjs
 ```
 
-The validator checks manifest version parity, the exact seven-skill set, the 19-tool contract, skill metadata, MCP wiring, and 21 routing/safety scenarios.
+The validator checks manifest version parity, the exact seven-skill set, the 29-tool contract, skill metadata, MCP wiring, and 28 routing/safety scenarios.
