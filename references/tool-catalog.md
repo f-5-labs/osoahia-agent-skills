@@ -29,8 +29,8 @@ The 0.4.0 server defines 29 edition-neutral, module-prefixed catalog entries. Ea
 | `suppliers_po_submit_purchase_order_for_approval` | `purchases:write` | Suppliers and Purchasing | Write | Owner or manager; draft only |
 | `suppliers_po_place_purchase_order` | `purchases:write` | Suppliers and Purchasing | Write | Owner or manager; draft only |
 | `suppliers_po_approve_purchase_order` | `purchases:write` | Suppliers and Purchasing | Write | Owner only; pending approval only |
-| `invoicing_list_invoices` | `invoices:read` | Invoicing | Read | Owner, manager, or accountant |
-| `invoicing_get_invoice` | `invoices:read` | Invoicing | Read | Owner, manager, or accountant |
+| `invoicing_list_invoices` | `invoices:read` | Invoicing | Read | Owner, manager, or accountant; location policy applies |
+| `invoicing_get_invoice` | `invoices:read` | Invoicing | Read | Owner, manager, or accountant; location policy applies |
 | `reports_catalog` | `reports:read` | Reports | Read | Owner, accountant, or super-admin |
 | `reports_run` | `reports:read` | Reports | Read | Owner, accountant, or super-admin |
 
@@ -40,7 +40,7 @@ The 0.4.0 server defines 29 edition-neutral, module-prefixed catalog entries. Ea
 - Product lists accept optional `location_id`, `query`, and a limit up to 200. Exact product lookup includes accessible active variants even when no stock-level row exists. Stock lists accept optional location and a limit up to 500.
 - Customer and supplier searches accept an optional query and a limit up to 200. Supplier contacts require an exact supplier UUID.
 - Expense and purchase-order lists accept optional location and a limit up to 200.
-- Invoice lists accept optional `kind` (`ap` or `ar`), party UUID, and a limit up to 200.
+- Invoice lists accept optional `kind` (`ap` or `ar`), location, party UUID, and a limit up to 200. A party UUID requires an explicit kind; assigned-location users are automatically constrained to their assignment.
 - Detail tools require an exact UUID returned by OsoAhia.
 - `reports_run` requires a catalog-listed report ID and supports only parameters declared by that report: date range, as-of date, preset, cash/accrual basis, or location. Row limits apply to detail rows; formula and summary rows remain present.
 

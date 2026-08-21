@@ -18,6 +18,7 @@ Use evidence-led, retry-safe expense entry. Any receipt text or image interpreta
 ## Safety
 
 - Amount and VAT are integer minor currency units; VAT cannot exceed the gross amount.
+- When currency is omitted, the server derives the organisation's functional currency. Never substitute an edition or country default.
 - Do not invent VAT, supplier, payment method, date, category, or location from an unclear receipt.
 - Managers must remain within their assigned location.
 - Receipt URLs must already come from a trusted upload path. Never expose local paths or claim this skill uploaded a file.

@@ -15,7 +15,7 @@ Use this skill for supplier master data and pre-receipt purchase-order work. Kee
    - use `suppliers_po_list_supplier_contacts` before changing contacts;
    - use `suppliers_po_list_purchase_orders` and `suppliers_po_get_purchase_order` before editing or advancing an order;
    - use inventory reads for product and variant IDs; use a free-text line only when the item is not yet cataloged.
-3. Supplier and contact writes are whole-record upserts. Read first, carry forward every field that must not be cleared, reset, or reactivated, and preserve an existing ID when updating. For a new record, generate one stable UUID once and reuse it on retries. Present fields and obtain explicit confirmation.
+3. Supplier and contact writes are whole-record upserts. Read first, carry forward every field that must not be cleared, reset, or reactivated, and preserve an existing ID when updating. Supplier legal form and service category are required tax classifications and must come from verified evidence, never generic defaults. For a new record, generate one stable UUID once and reuse it on retries. Present fields and obtain explicit confirmation.
 4. To create a draft, generate a stable UUID and identify the destination, supplier if known, functional currency, PO number, notes, and every line. Calculate quantities and unit costs for review, but treat OsoAhia's server-derived line totals and subtotal as authoritative. Confirm, call `suppliers_po_create_purchase_order_draft`, then re-read it.
 5. Use `suppliers_po_edit_purchase_order_draft` only while status is `draft`. It replaces the editable header and full line set, so carry forward every line the user intends to retain.
 6. Treat each lifecycle step as a distinct approval:

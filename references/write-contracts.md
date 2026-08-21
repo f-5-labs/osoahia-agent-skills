@@ -35,7 +35,7 @@ Tool: `suppliers_po_upsert_expense`
 - Optional location and supplier IDs must be resolved from OsoAhia.
 - Categories: `rent`, `utilities`, `salaries`, `contractors`, `staff_welfare`, `transport`, `marketing`, `bank_charges`, `office`, `repairs`, `supplies`, `maintenance`, `professional`, or `other`.
 - Payment methods: `cash`, `transfer`, or `card`.
-- Currency is a three-letter code and defaults to `NGN`.
+- Currency is an optional three-letter code; when omitted, the server derives the authenticated organisation's functional currency. Never substitute an edition or country default.
 - VAT is a non-negative integer minor-unit amount and defaults to zero.
 - A receipt URL must already be hosted at a trusted location; this release does not upload receipts.
 
@@ -57,8 +57,8 @@ Search for duplicates first. Reuse the existing UUID for updates or one newly ge
 
 Tool: `suppliers_po_upsert_supplier`
 
-- Required: stable supplier `id` and non-empty `name`.
-- Contact name, phone, email, address, notes, active state, legal form, default service category, TIN, withholding-tax exemption date, and certificate URL must come from supplied or verified evidence.
+- Required: stable supplier `id`, non-empty `name`, evidence-backed legal form, and evidence-backed default service category.
+- Contact name, phone, email, address, notes, active state, TIN, withholding-tax exemption date, and certificate URL must also come from supplied or verified evidence.
 - OsoAhia normalizes and enforces tenant-local TIN uniqueness.
 
 Search first by normalized TIN, phone, email, and name. The operation is a whole-record upsert: preserve existing fields that should not be cleared, reset, or reactivated. Use the existing ID for updates or one stable generated UUID for a create, then re-read the supplier list.
