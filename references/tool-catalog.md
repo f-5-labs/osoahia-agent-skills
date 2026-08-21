@@ -37,11 +37,11 @@ The 0.4.0 server defines 29 edition-neutral, module-prefixed catalog entries. Ea
 ## Read input summary
 
 - `core_list_locations` has no input and returns only locations visible to the current membership assignment.
-- Product lists accept optional `location_id`, `query`, and a limit up to 200. Stock lists accept optional location and a limit up to 500.
+- Product lists accept optional `location_id`, `query`, and a limit up to 200. Exact product lookup includes accessible active variants even when no stock-level row exists. Stock lists accept optional location and a limit up to 500.
 - Customer and supplier searches accept an optional query and a limit up to 200. Supplier contacts require an exact supplier UUID.
 - Expense and purchase-order lists accept optional location and a limit up to 200.
 - Invoice lists accept optional `kind` (`ap` or `ar`), party UUID, and a limit up to 200.
 - Detail tools require an exact UUID returned by OsoAhia.
-- `reports_run` requires a catalog-listed report ID and supports only parameters declared by that report: date range, as-of date, preset, cash/accrual basis, or location.
+- `reports_run` requires a catalog-listed report ID and supports only parameters declared by that report: date range, as-of date, preset, cash/accrual basis, or location. Row limits apply to detail rows; formula and summary rows remain present.
 
 Read [write-contracts.md](write-contracts.md) for the eleven mutations. These descriptions do not override schemas published by the live MCP server.

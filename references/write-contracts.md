@@ -46,7 +46,7 @@ Reuse the same UUID when retrying the same expense. Re-read expenses after succe
 Tool: `customers_crm_upsert_customer`
 
 - Required: stable customer `id`, non-empty `name`, and non-empty `phone`.
-- Optional contact and identity fields include email, address, business name, country code, legal form, customer type, and notes.
+- Optional contact and identity fields include email, address, business name, country code, legal form, customer type, and notes. When country code is omitted for a new customer, the server derives it from the authenticated organisation rather than an edition default; preserve the returned value during updates.
 - Tax and geography fields must come from verified evidence: tax number, state, local government area, state/LGA codes, street, postal zone, and region code.
 - `credit_limit` is an integer minor-currency amount and must never be inferred.
 - `runner_user_id` must identify an existing OsoAhia relationship, never a guessed ID.
@@ -98,4 +98,4 @@ The payload requires the purchase-order `id` plus the complete replacement desti
 - `suppliers_po_place_purchase_order`: owner or manager; exact transition `draft` to `ordered` without approval metadata.
 - `suppliers_po_approve_purchase_order`: owner only; exact transition `pending_approval` to `ordered` with server-derived approval identity and time.
 
-Each accepts one exact purchase-order UUID and is retry-safe after the intended transition has persisted. Re-read immediately before the action, summarize the commitment, get confirmation, run one action only, and re-read afterward. These actions do not receive inventory, send an order, create an AP invoice, or record payment.
+Each accepts one exact purchase-order UUID and is retry-safe after the intended transition has persisted. Re-read immediately before the action, verify the order has at least one line, summarize the commitment, get confirmation, run one action only, and re-read afterward. The server rejects advancement of an empty draft. These actions do not receive inventory, send an order, create an AP invoice, or record payment.
