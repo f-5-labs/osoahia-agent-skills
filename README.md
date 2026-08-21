@@ -55,21 +55,21 @@ The first protected tool call opens OsoAhia browser sign-in and consent. No API 
 
 ## Governance boundary
 
-The server exposes up to 29 tools, selectively advertised by the signed-in user's current role and consented OAuth scopes. Eighteen are read-only. The governed writes are:
+The server defines 29 edition-neutral, module-prefixed tools. Each deployment advertises only the subset supported by its product edition and capabilities, then narrows that set by the signed-in user's current role, consented OAuth scopes, and enabled tenant modules. Eighteen catalog entries are read-only. The governed writes are:
 
-- `osoahia_upsert_product`
-- `osoahia_set_stock_quantity`
-- `osoahia_upsert_expense`
-- `osoahia_upsert_customer`
-- `osoahia_upsert_supplier`
-- `osoahia_upsert_supplier_contact`
-- `osoahia_create_purchase_order_draft`
-- `osoahia_edit_purchase_order_draft`
-- `osoahia_submit_purchase_order_for_approval`
-- `osoahia_place_purchase_order`
-- `osoahia_approve_purchase_order`
+- `inventory_upsert_product`
+- `inventory_set_stock_quantity`
+- `suppliers_po_upsert_expense`
+- `customers_crm_upsert_customer`
+- `suppliers_po_upsert_supplier`
+- `suppliers_po_upsert_supplier_contact`
+- `suppliers_po_create_purchase_order_draft`
+- `suppliers_po_edit_purchase_order_draft`
+- `suppliers_po_submit_purchase_order_for_approval`
+- `suppliers_po_place_purchase_order`
+- `suppliers_po_approve_purchase_order`
 
-Every tool remains constrained by OAuth scope, the user's current tenant membership and role, enabled modules, and assigned-location policy. The plugin cannot switch tenants, elevate a role, bypass setup readiness, or call unexposed OsoAhia APIs.
+Every tool remains constrained by the server-selected edition, OAuth scope, the user's current tenant membership and role, enabled modules, and assigned-location policy. The plugin cannot select an edition, switch tenants, elevate a role, bypass setup readiness, or call unexposed OsoAhia APIs.
 
 Delete, archive, void, purchase-order receiving, supplier notification, invoice creation or posting, banking, payment, payroll, tax filing, user administration, and platform administration mutations are not available. OCR, receipt upload, product-image generation, image refinement, and catalog image upload are roadmap workflows—not capabilities of this release. See [the governance reference](./references/governance.md) and [roadmap boundary](./ROADMAP.md).
 

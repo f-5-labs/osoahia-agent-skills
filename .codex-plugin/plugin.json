@@ -1,6 +1,6 @@
 {
   "name": "osoahia",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "Governed AI workflows for OsoAhia inventory, expenses, customers, purchasing, invoicing, reporting, and business operations.",
   "author": {
     "name": "OsoAhia",
@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "OsoAhia",
     "shortDescription": "Governed AI workflows for your business",
-    "longDescription": "Connect Codex to OsoAhia through OAuth and use focused, role-aware workflows for business review, customers, purchasing, invoices, reports, inventory, and expenses. The server rechecks the signed-in user's current organisation membership, role, modules, scopes, and location access on every request.",
+    "longDescription": "Connect Codex to OsoAhia through OAuth and use focused, role-aware workflows for business review, customers, purchasing, invoices, reports, inventory, and expenses. Tool discovery is shaped by the deployed product edition, the signed-in user's current organisation membership and role, consented scopes, enabled modules, and location access.",
     "developerName": "OsoAhia",
     "category": "Productivity",
     "capabilities": ["Read", "Write", "Interactive"],

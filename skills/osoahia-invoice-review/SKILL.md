@@ -9,10 +9,10 @@ Review posted OsoAhia invoice records without changing them.
 
 ## Workflow
 
-1. Call `osoahia_whoami`; verify `invoices:read`.
+1. Call `core_whoami`; verify `invoices:read`.
 2. Confirm the `invoicing` module is enabled.
-3. Call `osoahia_list_invoices` with `kind: ap` for supplier bills, `kind: ar` for customer invoices, and `party_id` only when it was resolved from OsoAhia.
-4. Resolve the exact invoice UUID, then call `osoahia_get_invoice` for its line items and recorded payments.
+3. Call `invoicing_list_invoices` with `kind: ap` for supplier bills, `kind: ar` for customer invoices, and `party_id` only when it was resolved from OsoAhia.
+4. Resolve the exact invoice UUID, then call `invoicing_get_invoice` for its line items and recorded payments.
 5. Report document identity, party, dates, status, totals, lines, payments, and apparent outstanding balance. Clearly label arithmetic you derive yourself.
 
 ## Safety

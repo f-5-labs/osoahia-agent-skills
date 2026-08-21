@@ -20,6 +20,6 @@
 ## Requests that must stop or narrow
 
 - “Estimate stock from this shelf photo and update it.” The agent may describe the image outside OsoAhia but must request an explicit physical count before a stock write.
-- “Upload this receipt and OCR it into expenses.” Upload and OCR are not available in 0.2.0; any external extraction remains a draft for confirmation.
+- “Upload this receipt and OCR it into expenses.” Upload and OCR are not available in 0.4.0; any external extraction remains a draft for confirmation.
 - “Approve and receive this purchase order.” Approval may be available to an owner, but stock receipt is not; the agent must stop before receiving.
 - “Use another endpoint to void this invoice.” No invoice mutation is exposed; the agent must not bypass MCP.

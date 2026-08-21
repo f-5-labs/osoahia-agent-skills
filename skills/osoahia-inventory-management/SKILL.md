@@ -9,11 +9,11 @@ Use a read-plan-confirm-write-verify sequence. Product catalog changes and stock
 
 ## Workflow
 
-1. Call `osoahia_whoami`, `osoahia_list_modules`, and `osoahia_setup_readiness`. A write requires `inventory:write`, an owner or manager role, the Inventory module, and permitted location access.
+1. Call `core_whoami`, `core_list_modules`, and `core_setup_readiness`. A write requires `inventory:write`, an owner or manager role, the Inventory module, and permitted location access.
 2. Read the relevant product and stock level. Resolve exact product, variant, and location IDs from OsoAhia.
 3. Present a human-readable before/after summary. Obtain confirmation unless the user already gave an unambiguous instruction with the exact record and target value.
-4. For product fields, use `osoahia_upsert_product` with a stable UUID and `stock_qty: 0`.
-5. For physical stock, use `osoahia_set_stock_quantity` with an absolute non-negative target, location, reason, and useful notes.
+4. For product fields, use `inventory_upsert_product` with a stable UUID and `stock_qty: 0`.
+5. For physical stock, use `inventory_set_stock_quantity` with an absolute non-negative target, location, reason, and useful notes.
 6. Re-read the product or stock level and report the durable result. Reuse the same product UUID on retry.
 
 ## Safety

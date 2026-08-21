@@ -4,7 +4,7 @@ All eleven write tools require explicit user intent, the matching write scope, c
 
 ## Product upsert
 
-Tool: `osoahia_upsert_product`
+Tool: `inventory_upsert_product`
 
 - Required: stable product `id` (UUID) and non-empty `name`.
 - `stock_qty` must be `0`; use the stock tool for quantities.
@@ -18,7 +18,7 @@ Reuse the same UUID when retrying the same create. Re-read the product after suc
 
 ## Absolute stock reconciliation
 
-Tool: `osoahia_set_stock_quantity`
+Tool: `inventory_set_stock_quantity`
 
 - Required: existing `product_id`, existing `location_id`, and non-negative integer `target_quantity`.
 - Optional `variant_id` must identify an existing variant of that product.
@@ -29,7 +29,7 @@ The target is absolute, making an identical retry safe. Never derive a target fr
 
 ## Expense upsert
 
-Tool: `osoahia_upsert_expense`
+Tool: `suppliers_po_upsert_expense`
 
 - Required: stable expense `id` (UUID), non-empty description, positive integer gross `amount`, and `expense_date` in `YYYY-MM-DD`.
 - Optional location and supplier IDs must be resolved from OsoAhia.
@@ -43,7 +43,7 @@ Reuse the same UUID when retrying the same expense. Re-read expenses after succe
 
 ## Customer upsert
 
-Tool: `osoahia_upsert_customer`
+Tool: `customers_crm_upsert_customer`
 
 - Required: stable customer `id`, non-empty `name`, and non-empty `phone`.
 - Optional contact and identity fields include email, address, business name, country code, legal form, customer type, and notes.
@@ -55,7 +55,7 @@ Search for duplicates first. Reuse the existing UUID for updates or one newly ge
 
 ## Supplier upsert
 
-Tool: `osoahia_upsert_supplier`
+Tool: `suppliers_po_upsert_supplier`
 
 - Required: stable supplier `id` and non-empty `name`.
 - Contact name, phone, email, address, notes, active state, legal form, default service category, TIN, withholding-tax exemption date, and certificate URL must come from supplied or verified evidence.
@@ -65,7 +65,7 @@ Search first by normalized TIN, phone, email, and name. The operation is a whole
 
 ## Supplier-contact upsert
 
-Tool: `osoahia_upsert_supplier_contact`
+Tool: `suppliers_po_upsert_supplier_contact`
 
 - Required: stable contact `id`, existing `supplier_id`, and non-empty `name`.
 - Optional fields are role, phone, email, and `is_primary`.
@@ -75,7 +75,7 @@ The operation is a whole-record upsert. List contacts first, preserve fields tha
 
 ## Purchase-order draft creation
 
-Tool: `osoahia_create_purchase_order_draft`
+Tool: `suppliers_po_create_purchase_order_draft`
 
 - Required: stable draft `id`, stockable `channel_id`, PO number, and a line array. Supplier is optional.
 - Each line has a positive quantity, integer-minor-unit unit cost, and either verified product identity or a non-empty free-text product name.
@@ -88,14 +88,14 @@ Use one stable UUID. After an uncertain result, search and get the draft before 
 
 ## Purchase-order draft edit
 
-Tool: `osoahia_edit_purchase_order_draft`
+Tool: `suppliers_po_edit_purchase_order_draft`
 
 The payload requires the purchase-order `id` plus the complete replacement destination, supplier, PO number, notes, currency, and line array. The tool works only while status is `draft`. Because it replaces the full editable line set, re-read first and carry forward every line the user intends to retain.
 
 ## Purchase-order lifecycle actions
 
-- `osoahia_submit_purchase_order_for_approval`: owner or manager; exact transition `draft` to `pending_approval`.
-- `osoahia_place_purchase_order`: owner or manager; exact transition `draft` to `ordered` without approval metadata.
-- `osoahia_approve_purchase_order`: owner only; exact transition `pending_approval` to `ordered` with server-derived approval identity and time.
+- `suppliers_po_submit_purchase_order_for_approval`: owner or manager; exact transition `draft` to `pending_approval`.
+- `suppliers_po_place_purchase_order`: owner or manager; exact transition `draft` to `ordered` without approval metadata.
+- `suppliers_po_approve_purchase_order`: owner only; exact transition `pending_approval` to `ordered` with server-derived approval identity and time.
 
 Each accepts one exact purchase-order UUID and is retry-safe after the intended transition has persisted. Re-read immediately before the action, summarize the commitment, get confirmation, run one action only, and re-read afterward. These actions do not receive inventory, send an order, create an AP invoice, or record payment.

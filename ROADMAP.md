@@ -2,7 +2,7 @@
 
 This repository documents agent workflows only after matching MCP tools exist. A skill must not imply that prose instructions can bypass the server's tool, role, scope, module, location, or accounting boundaries.
 
-## Available in 0.2.0
+## Available in 0.4.0
 
 - Discover only the tools allowed by the signed-in user's current role and consented OAuth scopes.
 - Read setup readiness, enabled modules, visible locations, products, stock, expenses, customers, suppliers, supplier contacts, purchase orders, invoices, and reports.

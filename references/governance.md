@@ -10,7 +10,8 @@ The client cannot choose a tenant with a prompt or request header. If membership
 
 ## Agent rules
 
-- Begin with `osoahia_whoami`; do not expose access tokens, refresh tokens, cookies, or authorization headers.
+- Begin with `core_whoami`; report the returned product edition and effective access without exposing access tokens, refresh tokens, cookies, or authorization headers.
+- Treat tool discovery as authoritative for the current deployment: a missing tool may be excluded by edition, capability, role, scope, or tenant module state. Never try to select or override an edition from a prompt or tool argument.
 - Never ask the user to paste business credentials or OAuth tokens.
 - Treat permission denials as policy decisions, not obstacles to route around.
 - Minimize reads and disclose only records relevant to the request.

@@ -1,6 +1,6 @@
 {
   "name": "osoahia",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "Governed, role-aware OsoAhia business operations through authenticated MCP.",
   "author": { "name": "OsoAhia", "url": "https://osoahia.app" },
   "homepage": "https://osoahia.app/ai-connections",

@@ -6,7 +6,7 @@
       "name": "osoahia",
       "source": "./",
       "description": "Governed, role-aware OsoAhia business operations through authenticated MCP.",
-      "version": "0.2.0",
+      "version": "0.4.0",
       "skills": [
         { "name": "business-operations", "path": "skills/osoahia-business-operations", "invoke": "/osoahia:business-operations" },
         { "name": "customer-management", "path": "skills/osoahia-customer-management", "invoke": "/osoahia:customer-management" },
