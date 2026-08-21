@@ -9,10 +9,10 @@ Use the server's report registry and calculations as the source of truth.
 
 ## Workflow
 
-1. Call `osoahia_whoami`; verify role is owner, accountant, or super-admin and `reports:read` is granted.
-2. Confirm the `reports` module is enabled and check `osoahia_setup_readiness` when setup could affect the requested result.
-3. Always call `osoahia_report_catalog` before running a report. Select only a returned runnable ID and follow its parameter contract.
-4. Call `osoahia_run_report` with explicit `from`/`to`, `as_of`, preset, basis, or location only where the catalog permits it.
+1. Call `core_whoami`; verify role is owner, accountant, or super-admin and `reports:read` is granted.
+2. Confirm the `reports` module is enabled and check `core_setup_readiness` when setup could affect the requested result.
+3. Always call `reports_catalog` before running a report. Select only a returned runnable ID and follow its parameter contract.
+4. Call `reports_run` with explicit `from`/`to`, `as_of`, preset, basis, or location only where the catalog permits it.
 5. State period, basis, currency or units, authoritative totals, notable drivers, and limitations. Distinguish report output from your interpretation.
 
 ## Safety

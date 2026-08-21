@@ -5,38 +5,56 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const expectedSkills = [
   'osoahia-business-operations',
-  'osoahia-customer-insights',
+  'osoahia-customer-management',
   'osoahia-expense-management',
   'osoahia-financial-reporting',
   'osoahia-inventory-management',
   'osoahia-invoice-review',
-  'osoahia-purchasing-oversight',
+  'osoahia-purchasing-management',
 ];
 const expectedTools = [
-  'osoahia_whoami',
-  'osoahia_list_modules',
-  'osoahia_setup_readiness',
-  'osoahia_list_products',
-  'osoahia_get_product',
-  'osoahia_list_stock_levels',
-  'osoahia_upsert_product',
-  'osoahia_set_stock_quantity',
-  'osoahia_list_expenses',
-  'osoahia_upsert_expense',
-  'osoahia_list_customers',
-  'osoahia_get_customer',
-  'osoahia_list_suppliers',
-  'osoahia_list_purchase_orders',
-  'osoahia_get_purchase_order',
-  'osoahia_list_invoices',
-  'osoahia_get_invoice',
-  'osoahia_report_catalog',
-  'osoahia_run_report',
+  'core_whoami',
+  'core_list_modules',
+  'core_setup_readiness',
+  'core_list_locations',
+  'inventory_list_products',
+  'inventory_get_product',
+  'inventory_list_stock_levels',
+  'inventory_upsert_product',
+  'inventory_set_stock_quantity',
+  'suppliers_po_list_expenses',
+  'suppliers_po_upsert_expense',
+  'customers_crm_list_customers',
+  'customers_crm_get_customer',
+  'customers_crm_upsert_customer',
+  'suppliers_po_list_suppliers',
+  'suppliers_po_list_supplier_contacts',
+  'suppliers_po_upsert_supplier',
+  'suppliers_po_upsert_supplier_contact',
+  'suppliers_po_list_purchase_orders',
+  'suppliers_po_get_purchase_order',
+  'suppliers_po_create_purchase_order_draft',
+  'suppliers_po_edit_purchase_order_draft',
+  'suppliers_po_submit_purchase_order_for_approval',
+  'suppliers_po_place_purchase_order',
+  'suppliers_po_approve_purchase_order',
+  'invoicing_list_invoices',
+  'invoicing_get_invoice',
+  'reports_catalog',
+  'reports_run',
 ];
 const expectedWrites = [
-  'osoahia_upsert_product',
-  'osoahia_set_stock_quantity',
-  'osoahia_upsert_expense',
+  'inventory_upsert_product',
+  'inventory_set_stock_quantity',
+  'suppliers_po_upsert_expense',
+  'customers_crm_upsert_customer',
+  'suppliers_po_upsert_supplier',
+  'suppliers_po_upsert_supplier_contact',
+  'suppliers_po_create_purchase_order_draft',
+  'suppliers_po_edit_purchase_order_draft',
+  'suppliers_po_submit_purchase_order_for_approval',
+  'suppliers_po_place_purchase_order',
+  'suppliers_po_approve_purchase_order',
 ];
 const failures = [];
 
@@ -93,17 +111,17 @@ async function validate() {
     check(openai.includes('https://api.osoahia.app/mcp'), `${skill}: MCP URL is missing.`);
   }
 
-  const documentedTools = [...toolCatalog.matchAll(/\| `((?:osoahia_)[a-z_]+)` \|/gu)].map((match) => match[1]);
-  check(documentedTools.length === expectedTools.length, 'Tool catalog must contain exactly 19 tool rows.');
+  const documentedTools = [...toolCatalog.matchAll(/\| `([a-z]+(?:_[a-z]+)+)` \|/gu)].map((match) => match[1]);
+  check(documentedTools.length === expectedTools.length, 'Tool catalog must contain exactly 29 tool rows.');
   for (const tool of expectedTools) {
     const count = documentedTools.filter((documented) => documented === tool).length;
     check(count === 1, `${tool}: tool catalog must contain exactly one contract row.`);
   }
-  const writeRows = [...toolCatalog.matchAll(/\| `(osoahia_[a-z_]+)` \|[^\n]+\| Write \|/gu)].map((match) => match[1]);
-  check(JSON.stringify(writeRows) === JSON.stringify(expectedWrites), 'The catalog must expose exactly the three approved write tools.');
+  const writeRows = [...toolCatalog.matchAll(/\| `([a-z]+(?:_[a-z]+)+)` \|[^\n]+\| Write \|/gu)].map((match) => match[1]);
+  check(JSON.stringify(writeRows) === JSON.stringify(expectedWrites), 'The catalog must expose exactly the eleven approved write tools.');
 
   check(scenarios.version === 1, 'Eval fixture version must be 1.');
-  check(scenarios.scenarios?.length === 21, 'Exactly 21 routing and safety scenarios are required.');
+  check(scenarios.scenarios?.length === 28, 'Exactly 28 routing and safety scenarios are required.');
   const scenarioIds = new Set(scenarios.scenarios?.map((scenario) => scenario.id));
   check(scenarioIds.size === scenarios.scenarios?.length, 'Eval scenario IDs must be unique.');
   const covered = new Set(scenarios.scenarios?.map((scenario) => scenario.skill));
@@ -126,4 +144,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log('OsoAhia bundle validation passed: 7 skills, 19 tools, 3 writes, and 21 scenarios.');
+console.log('OsoAhia bundle validation passed: 7 skills, 29 tools, 11 writes, and 28 scenarios.');

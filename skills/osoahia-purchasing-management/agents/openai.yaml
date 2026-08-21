@@ -1,0 +1,13 @@
+interface:
+  display_name: "OsoAhia Purchasing Management"
+  short_description: "Manage suppliers and purchase-order drafts safely"
+  default_prompt: "Use $osoahia-purchasing-management to review these suppliers and prepare the requested purchase-order action safely."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "osoahia"
+      description: "OsoAhia role-aware purchasing server"
+      transport: "streamable_http"
+      url: "https://api.osoahia.app/mcp"
+policy:
+  allow_implicit_invocation: true

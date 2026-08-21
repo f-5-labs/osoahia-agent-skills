@@ -9,15 +9,16 @@ Use evidence-led, retry-safe expense entry. Any receipt text or image interpreta
 
 ## Workflow
 
-1. Call `osoahia_whoami`, `osoahia_list_modules`, and `osoahia_setup_readiness`. A write requires `expenses:write`, an owner, manager, or accountant role, the Suppliers and Purchasing module, and permitted location access.
-2. Call `osoahia_list_expenses` to check for a likely duplicate. Resolve supplier and location IDs from OsoAhia when relevant.
+1. Call `core_whoami`, `core_list_modules`, and `core_setup_readiness`. A write requires `expenses:write`, an owner, manager, or accountant role, the Suppliers and Purchasing module, and permitted location access.
+2. Call `suppliers_po_list_expenses` to check for a likely duplicate. Resolve supplier and location IDs from OsoAhia when relevant.
 3. Present description, date, category, gross amount, VAT amount, currency, payment method, supplier, receipt URL, and location for confirmation.
-4. Generate one stable UUID for this business expense and call `osoahia_upsert_expense`. Reuse that UUID on any retry.
+4. Generate one stable UUID for this business expense and call `suppliers_po_upsert_expense`. Reuse that UUID on any retry.
 5. Read expenses again and report the created or updated record and any accounting setup rejection.
 
 ## Safety
 
 - Amount and VAT are integer minor currency units; VAT cannot exceed the gross amount.
+- When currency is omitted, the server derives the organisation's functional currency. Never substitute an edition or country default.
 - Do not invent VAT, supplier, payment method, date, category, or location from an unclear receipt.
 - Managers must remain within their assigned location.
 - Receipt URLs must already come from a trusted upload path. Never expose local paths or claim this skill uploaded a file.
